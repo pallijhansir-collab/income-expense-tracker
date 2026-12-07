@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple income and expense tracker.">
+  <title>MoneyMate | Income &amp; Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="MoneyMate home"><span class="brand-icon">₹</span> MoneyMate</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch colour theme">🌙 Dark mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">PERSONAL FINANCE DASHBOARD</p>
+        <h1>Income &amp; Expense Tracker</h1>
+        <p class="subtitle">Keep track of your money, one transaction at a time.</p>
+      </div>
+      <div class="today" id="todayDate"></div>
+    </section>
+
+    <section class="summary-grid" aria-label="Financial summary">
+      <article class="summary-card income-card">
+        <div class="card-top"><span>Total Income</span><span class="summary-icon">↗</span></div>
+        <p class="summary-value" id="totalIncome">₹0.00</p>
+        <p class="card-note">Money received</p>
+      </article>
+      <article class="summary-card expense-card">
+        <div class="card-top"><span>Total Expenses</span><span class="summary-icon">↘</span></div>
+        <p class="summary-value" id="totalExpense">₹0.00</p>
+        <p class="card-note">Money spent</p>
+      </article>
+      <article class="summary-card balance-card">
+        <div class="card-top"><span>Current Balance</span><span class="summary-icon">₹</span></div>
+        <p class="summary-value" id="balance">₹0.00</p>
+        <p class="card-note">Income minus expenses</p>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel form-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">ADD DETAILS</p><h2 id="formTitle">New transaction</h2></div>
+        </div>
+        <form id="transactionForm" novalidate>
+          <div class="field">
+            <label for="description">Description</label>
+            <input id="description" name="description" type="text" placeholder="e.g. Part-time salary" maxlength="60" required>
+            <small class="error" id="descriptionError"></small>
+          </div>
+          <div class="field">
+            <label for="amount">Amount (₹)</label>
+            <input id="amount" name="amount" type="number" placeholder="e.g. 500" min="0.01" step="0.01" required>
+            <small class="error" id="amountError"></small>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="type">Transaction type</label>
+              <select id="type" name="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <option>Salary</option><option>Allowance</option><option>Food</option>
+                <option>Transport</option><option>Shopping</option><option>Education</option>
+                <option>Bills</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required>
+            <small class="error" id="dateError"></small>
+          </div>
+          <div class="form-actions">
+            <button class="primary-btn" id="submitButton" type="submit">＋ Add transaction</button>
+            <button class="secondary-btn hidden" id="cancelEdit" type="button">Cancel</button>
+          </div>
+          <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel transactions-panel">
+        <div class="transactions-heading">
+          <div><p class="eyebrow">YOUR ACTIVITY</p><h2>Transactions</h2></div>
+          <button id="exportButton" class="outline-btn" type="button">↓ Export CSV</button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box" for="searchInput"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search transactions..." aria-label="Search transactions"></label>
+          <select id="filterType" aria-label="Filter by transaction type">
+            <option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Amount</th><th>Actions</th></tr></thead>
+            <tbody id="transactionList"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">🧾</div>
+          <h3>No transactions yet</h3>
+          <p>Add your first income or expense using the form.</p>
+        </div>
+        <p class="list-count" id="listCount"></p>
+      </section>
+    </div>
+
+    <section class="panel insights-panel">
+      <div><p class="eyebrow">SPENDING OVERVIEW</p><h2>Category summary</h2></div>
+      <div id="categorySummary" class="category-summary">
+        <p class="muted">Your category summary will appear here after you add transactions.</p>
+      </div>
+    </section>
+    <p class="privacy-note">🔒 Your transactions are saved in this browser using localStorage.</p>
+  </main>
+
+  <footer><p>MoneyMate · Personal Income &amp; Expense Tracker</p></footer>
+</body>
+</html>
